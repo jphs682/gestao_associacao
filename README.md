@@ -107,6 +107,8 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | Java 21 | Linguagem principal |
 | Spring Boot | Desenvolvimento do backend |
 | Spring Web / Spring MVC | Processamento de requisições e páginas web |
+| Thymeleaf | Renderização das páginas no servidor |
+| Spring Security | Autenticação e autorização |
 | Spring Data JPA | Persistência e acesso aos dados |
 | Hibernate | Mapeamento objeto-relacional (ORM) |
 | PostgreSQL | Banco de dados relacional |
@@ -120,6 +122,7 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | JUnit 5 | Testes automatizados |
 | Mockito | Apoio a testes unitários |
 | Flyway | Versionamento das alterações do banco |
+| Docker / Docker Compose | Empacotamento e execução do ambiente |
 | Docker / Docker Compose | Containers e execução do ambiente |
 
 A arquitetura inicial prevê Spring MVC com Thymeleaf e Bootstrap para entregar uma aplicação web responsiva na mesma aplicação Spring Boot. Uma API REST independente poderá ser considerada em evolução futura. As versões das dependências serão fixadas no `pom.xml` durante a implementação.
