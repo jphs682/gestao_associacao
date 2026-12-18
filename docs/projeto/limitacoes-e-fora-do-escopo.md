@@ -24,6 +24,6 @@ A secretaria pode emitir documentos, mas com **supervisão do presidente**. Asso
 - Controle de ofícios;
 - Gestão completa de documentos (além da ficha e da carteirinha, ainda em avaliação);
 - Portal público;
-- Suporte a múltiplas associações.
+- Suporte a múltiplas associações (multi-tenancy): fora do escopo da v1; poderá ser avaliado no futuro.
 
 Essas funcionalidades poderão ser consideradas futuramente, caso os resultados da primeira versão indiquem a necessidade de expansão do sistema.

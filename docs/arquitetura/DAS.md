@@ -70,7 +70,7 @@ Poderão ser avaliadas em versões futuras:
 - Exportação de relatórios.
 - Notificações.
 - Instalação como Progressive Web App (PWA).
-- Suporte a múltiplas associações.
+- Suporte a múltiplas associações (multi-tenancy): fora do escopo da v1; poderá ser avaliado no futuro.
 
 A inclusão dessas funcionalidades dependerá de levantamento, priorização e validação com os beneficiários.
 
@@ -82,7 +82,7 @@ A inclusão dessas funcionalidades dependerá de levantamento, priorização e v
 - Integração bancária automática.
 - Processamento de pagamentos online.
 - Arquitetura de microsserviços.
-- Multi-tenancy, salvo decisão futura fundamentada.
+- Suporte a múltiplas associações (multi-tenancy): fora do escopo da v1; poderá ser avaliado no futuro.
 
 ## 3. Visão geral da arquitetura
 
@@ -261,7 +261,7 @@ gestao_associacao/
 
 ```mermaid
 erDiagram
-    ASSOCIADO ||--o{ PERIODO_FILACAO : possui
+    ASSOCIADO ||--o{ PERIODO_FILIACAO : possui
     ASSOCIADO ||--o{ CONTRIBUICAO : realiza
     USUARIO ||--o{ AUDITORIA : gera
 
@@ -274,12 +274,12 @@ erDiagram
         boolean ativo
     }
 
-    PERIODO_FILACAO {
+    PERIODO_FILIACAO {
         bigint id PK
         bigint associado_id FK
         date data_inicio
         date data_fim
-        string motivo
+        string motivo_saida
     }
 
     CONTRIBUICAO {

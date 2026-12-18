@@ -4,7 +4,7 @@ Sistema web para cadastro e gerenciamento de associados, controle da vida associ
 
 O projeto tem como objetivo centralizar informações, melhorar a organização administrativa e oferecer maior confiabilidade no acompanhamento dos associados e de suas contribuições.
 
-**Status:** Em desenvolvimento 🚧
+**Status:** Em fase de levantamento e documentação (código ainda não iniciado).
 
 ## Sobre o projeto
 
@@ -107,6 +107,8 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | Java 21 | Linguagem principal |
 | Spring Boot | Desenvolvimento do backend |
 | Spring Web / Spring MVC | Processamento de requisições e páginas web |
+| Thymeleaf | Renderização das páginas no servidor |
+| Spring Security | Autenticação e autorização |
 | Spring Data JPA | Persistência e acesso aos dados |
 | Hibernate | Mapeamento objeto-relacional (ORM) |
 | PostgreSQL | Banco de dados relacional |
@@ -120,6 +122,7 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | JUnit 5 | Testes automatizados |
 | Mockito | Apoio a testes unitários |
 | Flyway | Versionamento das alterações do banco |
+| Docker / Docker Compose | Containers e execução do ambiente |
 
 A arquitetura inicial prevê Spring MVC com Thymeleaf e Bootstrap para entregar uma aplicação web responsiva na mesma aplicação Spring Boot. Uma API REST independente poderá ser considerada em evolução futura. As versões das dependências serão fixadas no `pom.xml` durante a implementação.
 
@@ -131,7 +134,7 @@ O projeto adotará uma arquitetura em camadas, buscando separar as responsabilid
 - **Service:** concentra as regras de negócio e coordena as operações.
 - **Repository:** realiza o acesso aos dados por meio do Spring Data JPA.
 - **Entity:** representa as entidades persistidas no banco.
-- **DTO:** define os dados de entrada e saída da API.
+- **DTO:** define os dados de entrada e saída da aplicação.
 - **Config/Security:** concentra configurações e mecanismos de segurança.
 - **Exceptions:** centraliza o tratamento de erros.
 - **Auditoria:** registra operações relevantes, conforme as regras definidas.
@@ -178,6 +181,8 @@ Um editor ou ambiente de desenvolvimento compatível com Java também é recomen
 
 ## Como executar
 
+> **Instruções previstas:** o código da aplicação ainda não foi publicado. Os passos abaixo descrevem a preparação planejada e poderão mudar durante a implementação. Quando o código estiver disponível, o ambiente deverá ser iniciado conforme o `compose.yaml` com PostgreSQL; o esquema será gerenciado pelo Flyway e o Hibernate deverá apenas validar a estrutura (`ddl-auto=validate`).
+
 ### 1. Clonar o repositório
 
 ```bash
@@ -210,7 +215,7 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-A estratégia de criação e atualização do esquema deverá ser configurada conforme o ambiente. Para ambientes compartilhados ou de produção, recomenda-se utilizar migrations versionadas com Flyway ou Liquibase, em vez de depender de atualizações automáticas do Hibernate.
+A estratégia de criação e atualização do esquema deverá ser configurada conforme o ambiente. Para ambientes compartilhados ou de produção, recomenda-se utilizar migrations versionadas com Flyway, em vez de depender de atualizações automáticas do Hibernate.
 
 A variável `DB_PASSWORD` deverá ser definida no ambiente antes da execução, ou substituída por uma configuração local apropriada.
 
