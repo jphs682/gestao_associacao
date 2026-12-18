@@ -261,7 +261,7 @@ gestao_associacao/
 
 ```mermaid
 erDiagram
-    ASSOCIADO ||--o{ PERIODO_FILACAO : possui
+    ASSOCIADO ||--o{ PERIODO_FILIACAO : possui
     ASSOCIADO ||--o{ CONTRIBUICAO : realiza
     USUARIO ||--o{ AUDITORIA : gera
 
@@ -274,7 +274,7 @@ erDiagram
         boolean ativo
     }
 
-    PERIODO_FILACAO {
+    PERIODO_FILIACAO {
         bigint id PK
         bigint associado_id FK
         date data_inicio
