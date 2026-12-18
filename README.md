@@ -122,7 +122,6 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | JUnit 5 | Testes automatizados |
 | Mockito | Apoio a testes unitários |
 | Flyway | Versionamento das alterações do banco |
-| Docker / Docker Compose | Empacotamento e execução do ambiente |
 | Docker / Docker Compose | Containers e execução do ambiente |
 
 A arquitetura inicial prevê Spring MVC com Thymeleaf e Bootstrap para entregar uma aplicação web responsiva na mesma aplicação Spring Boot. Uma API REST independente poderá ser considerada em evolução futura. As versões das dependências serão fixadas no `pom.xml` durante a implementação.
@@ -181,8 +180,6 @@ Para executar o projeto localmente, serão necessários:
 Um editor ou ambiente de desenvolvimento compatível com Java também é recomendado.
 
 ## Como executar
-
-> **Instruções previstas:** o código da aplicação ainda não foi publicado. Os passos abaixo descrevem a preparação planejada e poderão mudar durante a implementação. Quando o código estiver disponível, o ambiente deverá ser iniciado conforme o `compose.yaml` com PostgreSQL; o esquema será gerenciado pelo Flyway e o Hibernate deverá apenas validar a estrutura (`ddl-auto=validate`).
 
 > **Instruções previstas:** o código da aplicação ainda não foi publicado. Os passos abaixo descrevem a preparação planejada e poderão mudar durante a implementação. Quando o código estiver disponível, o ambiente deverá ser iniciado conforme o `compose.yaml` com PostgreSQL; o esquema será gerenciado pelo Flyway e o Hibernate deverá apenas validar a estrutura (`ddl-auto=validate`).
 
