@@ -279,7 +279,7 @@ erDiagram
         bigint associado_id FK
         date data_inicio
         date data_fim
-        string motivo
+        string motivo_saida
     }
 
     CONTRIBUICAO {
