@@ -224,4 +224,4 @@ Obrigatória: não
 
 Boa tarde. Estou levantando como as associações cadastram associado, controlam contribuição e emitem documento (ficha, carteirinha, declaração). São 10 perguntas, uns 5 minutos. Podem responder sem se identificar. Isso ajuda a montar um sistema para a secretaria, sem retrabalho de ficha quando a pessoa sai e volta.
 
-[https://forms.gle/3DcofE4wKXcr4T5FA
+https://forms.gle/3DcofE4wKXcr4T5FA
