@@ -184,6 +184,8 @@ Um editor ou ambiente de desenvolvimento compatível com Java também é recomen
 
 > **Instruções previstas:** o código da aplicação ainda não foi publicado. Os passos abaixo descrevem a preparação planejada e poderão mudar durante a implementação. Quando o código estiver disponível, o ambiente deverá ser iniciado conforme o `compose.yaml` com PostgreSQL; o esquema será gerenciado pelo Flyway e o Hibernate deverá apenas validar a estrutura (`ddl-auto=validate`).
 
+> **Instruções previstas:** o código da aplicação ainda não foi publicado. Os passos abaixo descrevem a preparação planejada e poderão mudar durante a implementação. Quando o código estiver disponível, o ambiente deverá ser iniciado conforme o `compose.yaml` com PostgreSQL; o esquema será gerenciado pelo Flyway e o Hibernate deverá apenas validar a estrutura (`ddl-auto=validate`).
+
 ### 1. Clonar o repositório
 
 ```bash
