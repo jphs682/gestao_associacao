@@ -120,6 +120,7 @@ O desenvolvimento deverá respeitar as seguintes regras:
 | JUnit 5 | Testes automatizados |
 | Mockito | Apoio a testes unitários |
 | Flyway | Versionamento das alterações do banco |
+| Docker / Docker Compose | Containers e execução do ambiente |
 
 A arquitetura inicial prevê Spring MVC com Thymeleaf e Bootstrap para entregar uma aplicação web responsiva na mesma aplicação Spring Boot. Uma API REST independente poderá ser considerada em evolução futura. As versões das dependências serão fixadas no `pom.xml` durante a implementação.
 
@@ -131,7 +132,7 @@ O projeto adotará uma arquitetura em camadas, buscando separar as responsabilid
 - **Service:** concentra as regras de negócio e coordena as operações.
 - **Repository:** realiza o acesso aos dados por meio do Spring Data JPA.
 - **Entity:** representa as entidades persistidas no banco.
-- **DTO:** define os dados de entrada e saída da API.
+- **DTO:** define os dados de entrada e saída da aplicação.
 - **Config/Security:** concentra configurações e mecanismos de segurança.
 - **Exceptions:** centraliza o tratamento de erros.
 - **Auditoria:** registra operações relevantes, conforme as regras definidas.
@@ -210,7 +211,7 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-A estratégia de criação e atualização do esquema deverá ser configurada conforme o ambiente. Para ambientes compartilhados ou de produção, recomenda-se utilizar migrations versionadas com Flyway ou Liquibase, em vez de depender de atualizações automáticas do Hibernate.
+A estratégia de criação e atualização do esquema deverá ser configurada conforme o ambiente. Para ambientes compartilhados ou de produção, recomenda-se utilizar migrations versionadas com Flyway, em vez de depender de atualizações automáticas do Hibernate.
 
 A variável `DB_PASSWORD` deverá ser definida no ambiente antes da execução, ou substituída por uma configuração local apropriada.
 
