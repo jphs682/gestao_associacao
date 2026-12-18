@@ -4,16 +4,16 @@
 
 - [x] Primeira conversa com a vice-diretora do STR (3 set 2026)
 - [x] Identificar o problema de recadastro após saída e retorno
-- [ ] Conhecer o processo atual da ficha de inscrição e da carteirinha
+- [x] Conhecer o processo atual da ficha de inscrição e da carteirinha (`levantamento/processo-atual-secretaria.md`)
 - [ ] Levantar necessidades restantes
 - [ ] Definir requisitos da ficha e da carteirinha
 - [ ] Confirmar campos cadastrais (RG/CTPS, família, foto)
 
 ## Fase 2 — Modelagem
 
-- [ ] Modelar banco de dados
-- [ ] Criar diagrama de entidades
-- [ ] Definir arquitetura
+- [ ] Modelar banco de dados (rascunho)
+- [ ] Criar diagrama de entidades (rascunho)
+- [x] Definir arquitetura (`arquitetura/DAS.md`, versão 1.0)
 - [ ] Definir fluxos do sistema
 
 ## Fase 3 — Associados
