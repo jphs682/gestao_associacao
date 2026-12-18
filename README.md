@@ -4,7 +4,7 @@ Sistema web para cadastro e gerenciamento de associados, controle da vida associ
 
 O projeto tem como objetivo centralizar informações, melhorar a organização administrativa e oferecer maior confiabilidade no acompanhamento dos associados e de suas contribuições.
 
-**Status:** Em desenvolvimento 🚧
+**Status:** Em fase de levantamento e documentação (código ainda não iniciado).
 
 ## Sobre o projeto
 
