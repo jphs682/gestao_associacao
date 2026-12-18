@@ -1,32 +1,5 @@
-# Estrutura prevista do projeto
+# Estrutura do projeto
 
-```text
-sistema-gestao-associacoes/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── .../
-│   │   │
-│   │   └── resources/
-│   │       ├── static/
-│   │       │   ├── css/
-│   │       │   ├── js/
-│   │       │   └── images/
-│   │       │
-│   │       ├── templates/
-│   │       └── application.properties
-│   │
-│   └── test/
-│
-├── docs/
-│   ├── manual/
-│   ├── requisitos/
-│   └── diagramas/
-│
-├── .gitignore
-├── pom.xml
-└── README.md
-```
+A estrutura oficial de diretórios prevista para a implementação está documentada na seção 6 do [Documento de Arquitetura de Software (DAS)](../arquitetura/DAS.md#6-estrutura-de-diretórios-proposta).
 
-A estrutura definitiva poderá ser alterada conforme a arquitetura adotada durante o desenvolvimento.
+O nome oficial do repositório e do diretório do projeto é `gestao_associacao`. Em caso de atualização da estrutura, o DAS deverá ser revisado para manter uma única referência.
