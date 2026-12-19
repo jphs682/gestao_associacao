@@ -70,7 +70,7 @@ Poderão ser avaliadas em versões futuras:
 - Exportação de relatórios.
 - Notificações.
 - Instalação como Progressive Web App (PWA).
-- Suporte a múltiplas associações (multi-tenancy): fora do escopo da v1; poderá ser avaliado no futuro.
+- Suporte multiassociação (multi-tenancy): incluído no escopo da V1, com isolamento obrigatório dos dados de cada associação.
 
 A inclusão dessas funcionalidades dependerá de levantamento, priorização e validação com os beneficiários.
 
@@ -82,7 +82,7 @@ A inclusão dessas funcionalidades dependerá de levantamento, priorização e v
 - Integração bancária automática.
 - Processamento de pagamentos online.
 - Arquitetura de microsserviços.
-- Suporte a múltiplas associações (multi-tenancy): fora do escopo da v1; poderá ser avaliado no futuro.
+- Aplicativos nativos independentes para Android e iOS.
 
 ## 3. Visão geral da arquitetura
 
@@ -90,7 +90,7 @@ A inclusão dessas funcionalidades dependerá de levantamento, priorização e v
 
 Será adotada uma arquitetura **cliente-servidor**, implementada inicialmente como **monólito modular**.
 
-O navegador será o cliente da aplicação. O servidor executará a aplicação Spring Boot, processará as regras de negócio e acessará o PostgreSQL. A aplicação será organizada em módulos para separar responsabilidades, mas será implantada inicialmente como uma unidade.
+O navegador será o cliente da aplicação. O servidor executará a aplicação Spring Boot, processará as regras de negócio e acessará o PostgreSQL. A aplicação será organizada em módulos para separar responsabilidades, mas será implantada inicialmente como uma unidade. A V1 atenderá múltiplas associações em uma única plataforma, com isolamento rigoroso dos dados por associação.
 
 Essa escolha reduz a complexidade operacional e de desenvolvimento para o escopo inicial. Microsserviços não são recomendados nesta etapa, pois aumentariam as necessidades de infraestrutura, observabilidade e comunicação entre serviços sem benefício proporcional.
 
@@ -247,6 +247,8 @@ gestao_associacao/
 
 ### 7.1. Entidades iniciais
 
+A estratégia de isolamento multi-tenant foi aprovada na decisão S01: banco PostgreSQL compartilhado, com coluna `associacao_id` nas tabelas de negócio pertencentes a uma associação e políticas de Row Level Security (RLS) para reforçar o isolamento. A aplicação deverá definir o contexto da associação de forma segura em cada transação. O usuário de banco da aplicação não poderá ser proprietário das tabelas nem possuir `BYPASSRLS`; deverá ser avaliado o uso de `FORCE ROW LEVEL SECURITY`.
+
 **Associado:** armazena os dados cadastrais e a identificação da pessoa associada.
 
 **PeriodoFiliacao:** representa cada período de vínculo do associado com a entidade.
@@ -308,11 +310,13 @@ erDiagram
     }
 ```
 
-O diagrama é conceitual e não substitui o modelo lógico e físico. Tipos, nulabilidade, índices, chaves e restrições deverão ser detalhados na documentação de modelagem antes das migrations definitivas.
+O diagrama é conceitual e não substitui o modelo lógico e físico. Para entidades de negócio vinculadas a uma associação, o modelo lógico deverá incluir `associacao_id`. A unicidade do CPF será local à associação (`UNIQUE (associacao_id, cpf)`). Chaves estrangeiras compostas deverão incluir `associacao_id` para impedir referências cruzadas entre associações. Tipos, nulabilidade, índices e políticas RLS serão detalhados antes das migrations definitivas.
 
 ### 7.3. Regras de integridade
 
-- O CPF, quando adotado como identificador, deverá ser normalizado e possuir restrição de unicidade no banco.
+- O CPF deverá ser normalizado e possuir restrição de unicidade por associação (`UNIQUE (associacao_id, cpf)`).
+- Todas as consultas e operações deverão respeitar o contexto da associação autenticada; o isolamento deverá ser aplicado no backend e reforçado por RLS no PostgreSQL.
+- Chaves estrangeiras compostas deverão impedir relacionamentos entre registros de associações diferentes.
 - Um associado poderá possuir vários períodos de filiação.
 - Não poderá haver dois períodos de filiação abertos simultaneamente para o mesmo associado.
 - O desligamento não deverá apagar o cadastro nem os períodos anteriores.
@@ -615,6 +619,7 @@ Metas quantitativas de desempenho, disponibilidade e recuperação deverão ser 
 | ADR-011 | Não desenvolver aplicativo nativo inicialmente |
 | ADR-012 | Implementar controle de acesso por permissões |
 | ADR-013 | Manter backups fora do servidor principal |
+| ADR-014 | Adotar banco compartilhado com `associacao_id` e PostgreSQL RLS para isolamento multi-tenant (S01 aprovada) |
 
 Estas decisões são propostas para a primeira versão e poderão ser revisadas mediante justificativa técnica e validação dos requisitos.
 
@@ -651,6 +656,8 @@ Antes da implementação definitiva, deverão ser confirmados:
 11. Responsabilidades pelo tratamento de dados pessoais.
 12. Metas de disponibilidade e recuperação.
 
+**Decisão S01 — CONCLUÍDA:** aprovada a estratégia de banco compartilhado com `associacao_id` e PostgreSQL RLS. Não é mais uma pendência. A implementação deverá contemplar testes automatizados de isolamento entre associações, inclusive em relatórios, exportações e acesso a arquivos.
+
 ## 20. Considerações finais
 
 A arquitetura proposta busca oferecer uma solução web centralizada, responsiva, segura e sustentável para a realidade de uma associação comunitária.
@@ -668,5 +675,6 @@ O sistema é um instrumento de apoio à organização comunitária. Seu sucesso 
 | Versão | Data | Descrição |
 |---|---|---|
 | 1.0 | 01/11/2026 | Criação da proposta de arquitetura técnica |
+| 1.1 | 19/12/2026 | Aprovação da estratégia multi-tenant S01: banco compartilhado, `associacao_id` e RLS; inclusão do multi-tenancy no escopo da V1 |
 
 **Situação:** documento de proposta, sujeito à validação pela coordenação do projeto e pelos representantes da associação.
