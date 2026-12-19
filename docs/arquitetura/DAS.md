@@ -70,9 +70,7 @@ Poderão ser avaliadas em versões futuras:
 - Exportação de relatórios.
 - Notificações.
 - Instalação como Progressive Web App (PWA).
-- Suporte multiassociação (multi-tenancy): incluído no escopo da V1, com isolamento obrigatório dos dados de cada associação.
-
-A inclusão dessas funcionalidades dependerá de levantamento, priorização e validação com os beneficiários.
+A inclusão das demais funcionalidades dependerá de levantamento, priorização e validação com os beneficiários.
 
 ### 2.3. Fora do escopo inicial
 
@@ -82,7 +80,6 @@ A inclusão dessas funcionalidades dependerá de levantamento, priorização e v
 - Integração bancária automática.
 - Processamento de pagamentos online.
 - Arquitetura de microsserviços.
-- Aplicativos nativos independentes para Android e iOS.
 
 ## 3. Visão geral da arquitetura
 
@@ -270,15 +267,16 @@ erDiagram
     ASSOCIADO {
         bigint id PK
         string nome
-        string cpf UK
+        bigint associacao_id FK
+        string cpf UK por associacao_id
         string telefone
         string endereco
-        boolean ativo
     }
 
     PERIODO_FILIACAO {
         bigint id PK
-        bigint associado_id FK
+        bigint associacao_id FK
+        bigint associado_id FK composto
         date data_inicio
         date data_fim
         string motivo_saida
@@ -286,7 +284,8 @@ erDiagram
 
     CONTRIBUICAO {
         bigint id PK
-        bigint associado_id FK
+        bigint associacao_id FK
+        bigint associado_id FK composto
         decimal valor
         date data_pagamento
         string forma_pagamento
@@ -303,6 +302,7 @@ erDiagram
 
     AUDITORIA {
         bigint id PK
+        bigint associacao_id FK
         bigint usuario_id FK
         string operacao
         string entidade
@@ -621,7 +621,7 @@ Metas quantitativas de desempenho, disponibilidade e recuperação deverão ser 
 | ADR-013 | Manter backups fora do servidor principal |
 | ADR-014 | Adotar banco compartilhado com `associacao_id` e PostgreSQL RLS para isolamento multi-tenant (S01 aprovada) |
 
-Estas decisões são propostas para a primeira versão e poderão ser revisadas mediante justificativa técnica e validação dos requisitos.
+As decisões ADR-001 a ADR-014 estão aprovadas como diretrizes arquiteturais para a primeira versão. Alterações futuras deverão ser justificadas, documentadas e registradas como revisão de decisão.
 
 ## 18. Etapas de implementação
 
@@ -677,4 +677,4 @@ O sistema é um instrumento de apoio à organização comunitária. Seu sucesso 
 | 1.0 | 01/11/2026 | Criação da proposta de arquitetura técnica |
 | 1.1 | 19/12/2026 | Aprovação da estratégia multi-tenant S01: banco compartilhado, `associacao_id` e RLS; inclusão do multi-tenancy no escopo da V1 |
 
-**Situação:** documento de proposta, sujeito à validação pela coordenação do projeto e pelos representantes da associação.
+**Situação:** documento arquitetural em evolução. A estratégia multi-tenant S01 está aprovada; os demais detalhes e pendências listados continuam sujeitos à validação.
