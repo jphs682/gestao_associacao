@@ -1,10 +1,10 @@
 # Modelo de dados
 
-> **Status:** proposta conceitual para discussão. A estratégia definitiva de isolamento multi-tenant depende da decisão S01; o fluxo de presença e ausência depende de S09.
+> **Status:** proposta conceitual. A estratégia de isolamento multi-tenant foi aprovada na decisão S01. O fluxo de presença e ausência ainda depende de S09.
 
 ## Princípios
 
-- Toda entidade de negócio pertence a uma associação e carrega `associacao_id`.
+- Toda entidade de negócio pertencente a uma associação carrega `associacao_id`, conforme a estratégia multi-tenant aprovada em S01.
 - A chave primária técnica de cada entidade é um identificador interno.
 - CPF é único dentro da associação, não globalmente: `UNIQUE (associacao_id, cpf)`.
 - A situação do associado é calculada pelos períodos de filiação (B4); não manter `situacao` ou `ativo` duplicados.
@@ -42,7 +42,10 @@
 - O banco deverá impedir mais de um período aberto por associado (por índice único parcial, se suportado).
 - A soma das alocações de um pagamento deve ser igual ao valor recebido, validada transacionalmente.
 - Competência deve ser representada de forma consistente (por exemplo, primeiro dia do mês); decisão final pendente de detalhamento.
-- A estratégia de isolamento (coluna, schema ou banco por associação) permanece aberta em S01.
+- A estratégia aprovada é banco compartilhado com `associacao_id` e PostgreSQL Row Level Security (RLS).
+- As políticas RLS devem restringir leitura e escrita ao contexto da associação definido de forma segura em cada transação.
+- O usuário de banco utilizado pela aplicação não poderá ser proprietário das tabelas nem possuir `BYPASSRLS`; avaliar `FORCE ROW LEVEL SECURITY`.
+- Testes automatizados deverão comprovar que uma associação não consulta, altera, exclui ou referencia dados de outra associação.
 
 ## Situação do associado
 
@@ -54,4 +57,4 @@ RG, CTPS, estado civil, profissão, nome do cônjuge, quantidade de filhos, foto
 
 ## Diagrama conceitual
 
-O diagrama ER definitivo será elaborado após as decisões S01 e S09. Até lá, este documento descreve uma proposta lógica, não uma implementação aprovada.
+O diagrama ER definitivo será elaborado após a decisão S09 e o detalhamento técnico das entidades. A estratégia de isolamento multi-tenant descrita neste documento já foi aprovada em S01; os detalhes físicos e as migrations ainda deverão ser implementados e testados.
