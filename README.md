@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/jp-cybertech-header.svg" alt="gestao_associacao — identidade visual Cyber Tech" width="100%">
+</p>
+
 # Sistema de Gestão de Associações
 
 Sistema web para cadastro e gerenciamento de associados, controle da vida associativa e registro de contribuições financeiras de associações comunitárias.
